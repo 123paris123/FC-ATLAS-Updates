@@ -1,0 +1,55 @@
+name: Publish signed update
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'releases/**'
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: signed-update-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify and publish new releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, hashlib, hmac, json, pathlib, re, subprocess, os
+          root = pathlib.Path('releases')
+          for folder in sorted(root.iterdir(), key=lambda p: tuple(map(int,p.name[1:].split('.')))):
+              tag = folder.name
+              if not re.fullmatch(r'R[0-9]+\.[0-9]+\.[0-9]+', tag) or not folder.is_dir():
+                  raise ValueError('Invalid release directory')
+              manifest, patch = folder/'manifest.json', folder/'patch.zip'
+              envelope = json.loads(manifest.read_bytes())
+              body = base64.b64decode(envelope['manifest'], validate=True)
+              signature = base64.b64decode(envelope['signature'], validate=True)
+              cfg = json.loads(pathlib.Path('public-key.json').read_bytes())
+              n, e = int(cfg['n'],16), int(cfg['e'])
+              k = (n.bit_length()+7)//8
+              prefix = bytes.fromhex('3031300d060960864801650304020105000420')
+              expected = b'\x00\x01'+b'\xff'*(k-len(prefix)-32-3)+b'\x00'+prefix+hashlib.sha256(body).digest()
+              if len(signature)!=k or int.from_bytes(signature,'big')>=n or not hmac.compare_digest(pow(int.from_bytes(signature,'big'),e,n).to_bytes(k,'big'),expected):
+                  raise ValueError('Signature verification failed')
+              info = json.loads(body)
+              data = patch.read_bytes()
+              if info['to'] != tag[1:] or info['size'] != len(data) or info['sha256'] != hashlib.sha256(data).hexdigest():
+                  raise ValueError('Asset verification failed')
+              if info['url'] != f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{tag}/patch.zip":
+                  raise ValueError('Release URL mismatch')
+              exists = subprocess.run(['gh','release','view',tag],capture_output=True)
+              if exists.returncode == 0:
+                  print(f'{tag}: already published'); continue
+              subprocess.run(['gh','release','create',tag,str(manifest),str(patch),'--title',f'FC ATLAS {tag}','--notes',info.get('notes','Signed update'),'--latest','--target',os.environ['GITHUB_SHA']],check=True)
+          PY

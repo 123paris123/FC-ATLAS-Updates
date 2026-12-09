@@ -1,2 +1,9 @@
-# FC-ATLAS-Updates
-FC ATLAS Windows signed update distribution only.
+# FC ATLAS Updates
+
+FC ATLAS Windows 앱의 **서명된 업데이트 전용 배포 채널**입니다.
+
+- 기존 R9.4.1 사용자: FC ATLAS.exe 실행 → 설정 → 업데이트 → 다운로드 → 재시작.
+- [최신 릴리스](https://github.com/123paris123/FC-ATLAS-Updates/releases/latest)
+- 이전 버전과 호환되는 패치를 설치해야 합니다. R9.4.0 이하에서는 먼저 R9.4.1 전체판 또는 수동 업데이트를 설치해야 합니다.
+- 서명과 SHA-256을 확인한 후 설치합니다. 실행 중 업데이트 설치를 진행하지 마세요.
+- 이 저장소는 배포 자산만 게시합니다. 비공개 소스, 개인키, 사용자 설정 및 계정 정보를 포함하지 않습니다.
