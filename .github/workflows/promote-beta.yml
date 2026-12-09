@@ -1,0 +1,39 @@
+name: Promote verified beta release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Signed beta release tag
+        required: true
+        default: beta-v9.4.3.10
+permissions:
+  contents: write
+concurrency:
+  group: fc-atlas-beta-feed
+  cancel-in-progress: false
+jobs:
+  promote:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'beta-v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify signed candidate and public asset
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: python3 beta/promote.py "$TAG"
+      - name: Publish verified beta feed
+        run: |
+          if git diff --quiet -- beta/manifest.json; then
+            echo 'No beta promotion required.'
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add beta/manifest.json
+          git commit -m "Promote verified signed beta release"
+          git push origin HEAD:main
