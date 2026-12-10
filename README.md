@@ -5,6 +5,9 @@ FC ATLAS Windows 앱의 설치파일 및 **서명된 업데이트 정보 전용*
 
 ## 설치 및 업데이트
 
+- [FC ATLAS 베타 지원 홈페이지](https://123paris123.github.io/FC-ATLAS-Updates/)
+- [최신 검증 설치파일 다운로드](https://123paris123.github.io/FC-ATLAS-Updates/download.html)
+
 - [베타 릴리스 및 설치파일](https://github.com/123paris123/FC-ATLAS-Updates/releases)에서 최신 BETA 버전의 `FC_ATLAS_Beta_V*_Setup_x64.exe`를 설치하세요.
 - 기존 베타 사용자는 프로그램을 실행해 업데이트 안내에 따라 설치할 수 있습니다.
 - 프로그램 사용에는 Discord 인증 및 베타 테스터 역할이 필요합니다.
