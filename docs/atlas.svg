@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="FC ATLAS">
+ <rect x="12" y="12" width="232" height="232" rx="48" fill="#091a2e" stroke="#294d72" stroke-width="4"/>
+ <path d="M128 32 220 205 128 165 36 205Z" fill="#45baff"/>
+ <path d="M128 32 128 165 36 205Z" fill="#a9e3ff"/>
+ <path d="m128 91 43 82-43-24-43 24Z" fill="#091a2e"/>
+ <path d="M128 32 220 205 128 165 171 173 128 91Z" fill="#1c77bb"/>
+</svg>
