@@ -22,7 +22,7 @@ async function init(){
  try{
   const res=await fetch(FEED,{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(12000)});
   if(!res.ok)throw Error('배포 서버 응답 오류');const text=await res.text();if(text.length>65536)throw Error('배포 정보 크기 초과');
-  const m=await verify(JSON.parse(text));const label='R'+m.version+' · BETA V'+m.version.split('.').at(-1);
+  const m=await verify(JSON.parse(text));const label='R'+m.version+' · V'+m.version.split('.').at(-1);
   set('version',label);set('size',(m.size/1e6).toFixed(1)+' MB');set('signature','메타데이터 검증 완료');set('hash',m.sha256);
   if(by('hero-badge')){by('hero-badge').textContent='검증 완료';by('hero-badge').classList.add('teal')}
   if(by('release-notes'))by('release-notes').textContent=m.notes;
