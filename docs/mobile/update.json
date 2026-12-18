@@ -1,0 +1,17 @@
+{
+    "schema":  1,
+    "package":  "kr.fcatlas.mobile",
+    "versionCode":  7,
+    "versionName":  "0.7",
+    "url":  "https://fcatlas.kr/mobile/FC-ATLAS-Mobile-0.7.apk",
+    "sha256":  "80da24fd6de70d6909e664dd06e86acd4e733f430ed0ee8c6a7826a6599487fa",
+    "size":  33263,
+    "minVersionCode":  0,
+    "notes":  [
+                  "앱 안에서 새 버전을 받아 설치할 수 있어요(설치 전 공식 서명 확인)",
+                  "경기 기록 · 스코어보드에 내 구단주와 상대 구단주 표시",
+                  "내 기기에서 앱 버전 확인"
+              ],
+    "certSha256":  "f860031a724846ffd7a9e93bba92624ebaef57517cadf961b8f46c3df6604163",
+    "published":  "2026-12-18T09:09:45Z"
+}
