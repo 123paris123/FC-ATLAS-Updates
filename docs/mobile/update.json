@@ -1,17 +1,17 @@
 {
     "schema":  1,
     "package":  "kr.fcatlas.mobile",
-    "versionCode":  10,
-    "versionName":  "1.0",
-    "url":  "https://fcatlas.kr/mobile/FC-ATLAS-Mobile-1.0.apk",
-    "sha256":  "18a2aa5828adf1e929c62010f5bb305714eed55b0d1106a7c56ad899cdbc48e5",
-    "size":  37427,
+    "versionCode":  11,
+    "versionName":  "1.1",
+    "url":  "https://fcatlas.kr/mobile/FC-ATLAS-Mobile-1.1.apk",
+    "sha256":  "bebfb5496d7664878784ec623bcfe184ea79800e439455ae16fe3f2c5d8ad341",
+    "size":  41523,
     "minVersionCode":  0,
     "notes":  [
-                  "통계에서 오늘, 7일, 30일, 전체(최대 90일), 최근 실행을 선택할 수 있어요",
-                  "PC와 구단주별 랭킹 그래프에서 점수가 없거나 미확정으로 표시된 경기는 제외해요",
-                  "최근 실행과 오늘 전적, 상대 미확인과 수신 지연을 구분해요"
+                  "PC 로그를 휴대폰에서 보고 검색 · 복사 · 저장 · 공유할 수 있어요",
+                  "점검 뒤 복귀 실패, 연결 끊김 같은 문제를 알려 줘요(종류별로 켜고 끄기)",
+                  "로그아웃할 때 한 번 더 확인하고, 자동 복귀 상태를 보여 줘요"
               ],
     "certSha256":  "f860031a724846ffd7a9e93bba92624ebaef57517cadf961b8f46c3df6604163",
-    "published":  "2026-12-20T04:23:38Z"
+    "published":  "2026-12-24T05:09:33Z"
 }
